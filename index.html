@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CE2 파이널 암기장</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#eef0f6;--sf:#fff;--tx:#181c2b;--mu:#5d6479;--ln:#d5d9e8;--A:#3340d8;--E:#0b8577;--G:#b92d7a;--ok:#1b8a4b;--no:#c4352f;--bt:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141f;--sf:#1c2030;--tx:#eceefa;--mu:#9aa1ba;--ln:#32384f;--A:#8a96ff;--E:#4cd3c0;--G:#ff7ab8;--ok:#58d68d;--no:#ff7a72;--bt:#12141f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141f;--sf:#1c2030;--tx:#eceefa;--mu:#9aa1ba;--ln:#32384f;--A:#8a96ff;--E:#4cd3c0;--G:#ff7ab8;--ok:#58d68d;--no:#ff7a72;--bt:#12141f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.02em}
+header p{margin:0 0 14px;color:var(--mu);font-size:.9rem}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--A);outline-offset:2px}
+.chips,.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip,.tb{border:1px solid var(--ln);background:var(--sf);border-radius:999px;padding:5px 12px;font-size:.85rem}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.tb.on{border-color:var(--A);color:var(--A);font-weight:700}
+.stat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85rem;color:var(--mu);margin:2px 0 8px}
+.bar{height:4px;background:var(--ln);border-radius:4px;margin-bottom:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--A)}
+.card{background:var(--sf);border:1px solid var(--ln);border-left:6px solid var(--c);border-radius:14px;padding:18px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.badge{background:var(--c);color:var(--bt);border-radius:6px;padding:2px 9px;font-size:.8rem;font-weight:700}
+.pos{color:var(--mu);font-size:.85rem;margin-right:auto}
+.star{border:0;background:none;font-size:1.5rem;line-height:1;color:var(--ln)}
+.star.on{color:#e0a100}
+.q{font-size:1.15rem;font-weight:500;margin:6px 0 14px}
+.opts{display:grid;gap:8px}
+.o{display:flex;gap:10px;align-items:baseline;text-align:left;width:100%;border:1px solid var(--ln);background:var(--bg);border-radius:10px;padding:10px 12px}
+.o b{color:var(--mu);font-weight:500;min-width:1em}
+.o:not(:disabled):hover{border-color:var(--c)}
+.o:disabled{cursor:default;color:var(--tx)}
+.o.c{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--sf));font-weight:700}
+.o.w{border-color:var(--no);background:color-mix(in srgb,var(--no) 14%,var(--sf))}
+.exp{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.exp p{margin:4px 0 0;color:var(--mu)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pri,.sec{border-radius:10px;padding:9px 16px;border:1px solid var(--tx)}
+.pri{background:var(--tx);color:var(--bg)}
+.sec{background:none;border-color:var(--ln)}
+.nav{display:flex;justify-content:space-between;margin-top:12px}
+.hint,.empty{color:var(--mu);font-size:.82rem;margin-top:14px}
+.empty{font-size:1rem;padding:24px 4px}
+</style></head>
+<body><main id="app"></main>
+<script>
+const A=[
+"Choose the sentence that is grammatically incorrect:|Because we are first-year students. We have to be extra respectful to our seniors.|We are first-year students, so we need to be extra respectul for our seniors.|Since we are first-year students, we have to be extra respectful to our seniors.|We have to be extra respectful to our seniors since we are first-year students.|0|Because절만 마침표로 끊으면 문장 조각(fragment)|fragment: a because-clause alone",
+"They served  five ______ of food at the ______.|brides/ceremony|coarse/reception|courses/reception|registered/wedding|2|코스 요리=courses, 피로연=reception|wedding vocab",
+"If you ______ too much salt in food, it tastes bad.|putting|will put|could put|put|3|일반적 사실: If+현재, 현재|zero conditional",
+"My hands are covered in paint because I ______ the living room all afternoon.|painted|have painted|been painting|have been painting|3|all afternoon 계속한 동작: 현재완료진행|present perfect continuous",
+"I ________ at Gachon for ten months.|have been studying|has been study|studied|study|0|for+기간: 현재완료진행|present perfect continuous",
+"I ______ you the money next week if I ______ so busy with work. (cannot lend the money)|will lend/wasn’t|would lend/weren’t|lend/wasn’t|lend/weren’t|1|현재 사실 반대: would+원형 / were|present unreal",
+"Let’s reduce __________.|biology|energy-efficient|the planet|global warming|3|reduce의 목적어: 지구온난화|Unit 9 vocab",
+"If he ______ the lottery tomorrow (which is almost impossible), he ______ her job immediately.|won/will quit|won/would quit|wins/will quit|wins/would quit|1|거의 불가능: If+과거, would+원형|unreal future",
+"The teacher______  her students to come to her office during lunch.|course|furious|summoned|reception|2|summon=소환하다, 호출하다|vocab bank",
+"To discuss an activity that you have done in the past, present, and future, use the _______.|present-perfect continuous|future|present perfect|past|0|과거~미래에 걸친 활동: 현재완료진행|present perfect continuous",
+"A wedding ring is worn on the fourth finger because it is believed to ______ eternal love.|custom|symbolize|tradition|chart|1|symbolize=상징하다 (to 뒤 동사)|wedding vocab",
+"Customer service representatives have to ______ difficult clients every day.|chart|deal with|task|work out something|1|deal with=상대하다, 처리하다|phrasal verb",
+"After running the marathon, she was completely ______ and fell asleep on the sofa immediately.|rained|exhausted|work out|closed up|1|exhausted=녹초가 된|adjective",
+"I _______ to receive high grades this semester. (possible)|wishing|hope|hoping|wish|1|가능한 바람: hope+to부정사|hope vs wish",
+"Programming in Python, welding, or speaking fluent Japanese are all examples of ______.|AI skills|soft|hard skills|soft skills|2|측정·검증 가능한 기술=hard skills|hard skills",
+"He ignored his doctor’s ______ and continued eating fast food every day.|advice|work something out|chart|share|0|advice=조언|vocab",
+"That movie was so ________ that I almost had to ______ my eyes. |frightening/close|friightening/close up|relaxing/close up|frightened/close|0|상황 묘사 -ing, close my eyes|-ed vs -ing",
+"If she ______ me, I _______ answer. (future possible)|calling/would|calls/will|calling/will|calls/would|1|가능한 미래: If+현재, will+원형|future real",
+"Unless we _____ now, we ______ the beginning of the movie.|leaving/miss|will leave/miss|leave/would miss|leave/will miss|3|Unless절은 현재, 주절은 will|future real",
+"Modern _________ cost too much money. We can buy used ones for our new apartment.|chart|swamps|appliances|energy efficient|2|appliances=가전제품|Unit 9 vocab",
+"I’ve gained 5 kilos ______ I stopped going to the gym last year.|so|therefore|because|All of the above|2|원인을 이끄는 because|since / so / because",
+"If I _______ a woman, I _______ need to enter the military. (not possible).|were/wouldn’t|was/would|could/will|were/would|0|불가능한 가정: were / wouldn’t|present unreal",
+"Are you ________ to the end of College English 2?|looking exhausted|look forward|looking forward|looking around|2|be looking forward to=기대하다|looking forward to",
+"The flight was delayed ______ there was thick fog at the airport; ______, we arrived three hours late.|since/because|so/because|because/therefore|because/so|2|이유 because, 세미콜론 뒤 therefore|connectors",
+"He’s not my close friend; he’s just an ______ I met at a conference last year.|groom|family friend|bride|acquaintance|3|acquaintance=아는 사람|wedding vocab",
+"It was raining heavily, ______ we decided to stay home and watch a movie.|therefore|so|because|since|1|, so + 결과|so = result",
+"It’s time to go! Please ______ the restaurant.|close up|chart|work out|share|0|close up=가게 문을 닫다|phrasal verb",
+"I couldn’t follow the instructions at all. The whole process was so ______ that I almost gave up.|annoyed|frustrating|exciting|bored|1|과정(상황)=-ing: frustrating|-ed vs -ing",
+"Wait! Why are you eating my _______ of the pizza?|deal|soft|chart|share|3|share=몫|vocab",
+"A: What is your best soft skill?|I have strong emotional intelligence.|I can do 100 pushups.|Python|My ideal job is to be a software engineer.|0|soft skill=감성지능 등 대인 능력|soft skills",
+"Which is a correct present unreal conditional?|If I could fly I would go to Spain.|I would go to Spain, if I could fly.|If I flew, I go to Spain.|If I could fly, I would go to Spain.|3|If절 뒤 쉼표, If+과거 + would|present unreal",
+"I _______ I _______ taller so I could play professional basketball.|wish/was|hope/were|wish/were|hope/was|2|비현실 소망: wish+were|hope vs wish",
+"The ______ was held in a beautiful garden where guests danced until midnight.|register|ceremony|reception|course|2|춤추는 파티=reception|wedding vocab",
+"In America, the bride and groom might be ________ at a department store.|registered|culture|receptions|gifts|0|선물 목록 등록=registered|wedding vocab",
+"Cleaning the entire house before the guests arrive seems like a hard ______.|advice|deal with|task|chart|2|task=과업, 일|vocab",
+"When she discovered someone had broken her new phone, she was absolutely ______.|furious|connected|curious|delighted|0|furious=격분한|vocab bank",
+"The meeting went on for five hours wtihout good communication. Everyone felt really ______ by the end.|annoyed|boring|annoy|embarrassing|0|사람의 감정=-ed: annoyed|-ed vs -ing",
+"Would you mind _______ me your book?|show|advice|giving|deal with|2|Would you mind + -ing|asking for help",
+"These days, I have been ________ drinking alcohol.|interesting|cutting down on|bored|cut down on|1|have been + -ing, cut down on=줄이다|cut down on",
+"Let me _______ you with your assignment.|task|help|finishing|close up|1|Let me + 동사원형|offering help"];
+const E=[
+"If I ______ the leader of my country, I wouldn’t be corrupt.|am|were|will be|was|1|비현실 가정: be는 were|present unreal",
+"If I’m thirsty, I ______.|drink|would drink|will drank|am drink|0|현재 사실·습관: 현재, 현재|present real",
+"Daria ______ donuts at this location for more than 20 years.|sold|has been selling|sells|is selling|1|for+기간: 현재완료진행|present perfect continuous",
+"It’s 10:30 a.m. Daria’s son ______ her all morning.|helps|helped|has been helping|was help|2|all morning 계속: 현재완료진행|present perfect continuous",
+"He ______ the counters and shelves. Everything is spotless.|has finished|has been finishing|finishes|is finished|0|완료된 결과: 현재완료|present perfect",
+"Which sentence is correct?|Because Scott missed his bus. The class will start late.|The class will start late today because Scott missed his bus.|Scott missed his bus, because the class starts late today.|The class will start late today, so Scott missed his bus.|1|because절을 따로 끊지 않고, 원인과 결과를 바르게 연결|because (p.115)",
+"The earth is getting warmer; ______, the polar ice caps are melting.|therefore|because|since|if|0|therefore는 so처럼 결과를 연결|therefore = so",
+"If you heat ice, it ______.|melts|would melt|will melts|melted|0|일반적 사실: 현재, 현재|present real",
+"If it rains tomorrow, we ______ stay home.|stay|would|will|stayed|2|가능한 미래: will|future real",
+"If I won the lottery next year, I ______ buy a house.|will|would|did|am|1|가능성 낮은 미래: would|future unreal",
+"I hope it ______ rain tomorrow.|doesn’t|wouldn’t|didn’t|hasn’t|0|hope+현재형|hope = possible",
+"You’re a student, ______?|aren’t you|are you|don’t you|do you|0|긍정문엔 부정 꼬리|tag question",
+"You aren’t married, are you? If you are NOT married, you answer:|Yes, I’m not.|No, I am.|No, I’m not.|Yes, I am.|2|사실 기준: No + 부정|answer the fact",
+"The wedding dinner had five ______.|acquaintances|courses|fortune|customs|1|코스 요리=courses|wedding vocab",
+"Bowing to parents (pyebaek) is a Korean wedding ______.|tradition|reception|acquaintance|bride|0|대대로 전해진 관습=tradition|tradition vs custom",
+"Yolanda and David should ______ and decide who does which task.|negotiate|blame|multiply|summon|0|negotiate=협상하다|Unit 8 vocab",
+"When they finish a task, they should write their ______ on the chart.|initials|advice|fortune|share|0|initials=머리글자|Unit 8 vocab",
+"Choose the antonym of “wise”.|foolish|furious|miserable|connected|0|wise ↔ foolish|vocab bank",
+"Choose the antonym of “summoned”.|dismissed|praised|blamed|multiplied|0|summoned ↔ dismissed|vocab bank",
+"The man receiving the award is ______.|exciting|excited|excite|excites|1|사람의 감정=-ed|-ed vs -ing",
+"Getting an award is ______.|excited|exciting|excite|excites|1|상황 묘사=-ing|-ed vs -ing",
+"Which is the more formal (indirect) way to ask for help?|Would you mind helping me?|Move your chair.|Can you help me?|Help me now.|0|Would you mind + -ing이 더 공손|asking for help",
+"Let me ______ that for you.|opened|opening|open|to open|2|Let me + 동사원형|offering help",
+"In the STAR method, what does “A” stand for?|Action|Ability|Answer|Attitude|0|Situation, Task, Action, Result|STAR method",
+"“I have been playing chess for many years.” Which tense is this?|present perfect continuous|simple past|present perfect|future|0|과거에서 지금까지 계속|present perfect continuous",
+"“Python Certified” is an example of a ______ skill.|soft|hard|noun|adjective|1|자격증으로 검증 가능=hard|hard vs soft",
+"“Could” means you have the ability to do something, but you ______.|may or may not do it|must do it|never do it|always do it|0|could=능력은 있으나 할지는 미정|would vs could",
+"I’m trying to cut down ______ fast food.|on|of|in|at|0|cut down on=줄이다|phrasal verb",
+"If I had a car, I ______ drive to school.|will|would|am|did|1|비현실: If+과거, would|present unreal"];
+let gn=0;
+const sh=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const R=a=>a[Math.random()*a.length|0],cap=s=>s[0].toUpperCase()+s.slice(1);
+const pr=(s,r,n)=>{const f=s.split("|");return{id:r+n,src:r,q:f[0],o:f.slice(1,5),a:+f[5],ko:f[6],en:f[7]}};
+const mk=(q,o,ko,en)=>{const t=o[0];o=sh(o);return{id:"G"+ ++gn,src:"G",q,o,a:o.indexOf(t),ko,en}};
+const GC=[["If it ___ tomorrow, we ___ stay home.","rains","rained",0],["If you ___ hard, you ___ pass the test.","study","studied",0],["If I ___ time tonight, I ___ call you.","have","had",0],["If the weather ___ nice tomorrow, we ___ go to the park.","is","were",0],["If I ___ a bird, I ___ fly all over the world.","am","were",1],["If I ___ the lottery, I ___ buy a house.","win","won",1],["If everybody ___ smaller cars, we ___ use less gasoline.","drive","drove",1],["If I ___ invisible, I ___ scare my friends.","am","were",1]];
+const CE=[["the earth is getting warmer","the polar ice caps are melting"],["warm water is expanding in the ocean","the sea level is rising"],["people are building homes in forests","animals are losing their natural habitats"],["cities are growing","many plants and animals may lose their habitats"],["Scott missed his bus","the class will start late today"],["he won the lottery","he bought a new house"]];
+const W=[["bore","bored","boring"],["excite","excited","exciting"],["annoy","annoyed","annoying"],["exhaust","exhausted","exhausting"],["frighten","frightened","frightening"],["embarrass","embarrassed","embarrassing"],["disappoint","disappointed","disappointing"],["shock","shocked","shocking"],["relax","relaxed","relaxing"]];
+const WH=[["I ______ I can attend the wedding. (possible)","hope"],["I ______ I were rich. (unreal)","wish"],["I ______ it doesn’t rain tomorrow. (possible)","hope"],["I ______ I could travel the world. (unreal)","wish"],["I ______ I could go home for Thanksgiving. (unreal)","wish"],["I ______ I can get a new cell phone. (possible)","hope"]];
+const TG=["She likes coffee, ______?|doesn’t she|does she|isn’t she|doesn’t he","He isn’t married, ______?|is he|isn’t he|does he|is she","They are students, ______?|aren’t they|are they|don’t they|aren’t we","You don’t drive, ______?|do you|don’t you|are you|did you","We finished the test, ______?|didn’t we|did we|haven’t we|don’t we","She can swim, ______?|can’t she|can she|doesn’t she|isn’t she"];
+const G=[
+()=>{const[t,p,q,u]=R(GC);return mk(t.replaceAll("___","______"),u?[q+"/would",p+"/will",q+"/will",p+"/would"]:[p+"/will",q+"/would",p+"/would",q+"/will"],u?"비현실 가정: If+과거(be는 were), would+원형":"가능한 미래: If+현재, will+원형",u?"present unreal: if + past, would + verb":"future real: if + present, will + verb")},
+()=>{const[c,e]=R(CE),k=R([0,1,2]);return k==0?mk(cap(c)+", ______ "+e+".",["so","since","therefore","unless"],"원인, so 결과 (so는 문장 중간에서만)","cause, so result"):k==1?mk(cap(e)+" ______ "+c+".",["since","so","therefore","unless"],"결과 뒤에 이유를 붙일 땐 since (쉼표 없음)","result since cause"):mk(cap(c)+"; ______, "+e+".",["therefore","because","since","so"],"세미콜론 뒤 접속부사: therefore","; therefore, result")},
+()=>{const[b,d,g]=R(W);return Math.random()<.5?mk(R(["The movie","The lecture","The long meeting","The news"])+" was so ______.",[g,d,b,"to "+b],"사물·상황 묘사는 -ing","things: -ing"):mk(R(["I","The students","My friend","We"])+" felt ______ after the long day.",[d,g,b,"to "+b],"사람의 감정은 -ed","feelings: -ed")},
+()=>{const[t,w]=R(WH),h=w=="hope";return mk(t,[w,h?"wish":"hope",h?"hopes":"wishes",h?"hoping":"wishing"],h?"가능한 바람: hope + 현재/can/will":"비현실 소망: wish + 과거/could",h?"hope = possible":"wish = unreal")},
+()=>{const f=R(TG).split("|");return mk(f[0],f.slice(1),"주어·시제를 맞추고 긍정↔부정을 반대로","tag question: opposite polarity")}];
+let P=[...A.map((s,n)=>pr(s,"A",n+1)),...E.map((s,n)=>pr(s,"E",n+1))];
+let f="all",i=0,rev=false,sel=null,hide=false,sO=true,lang="ko",note="",rc=false,S={star:{},ok:{},bad:{}};
+try{const x=JSON.parse(localStorage.getItem("ce2")||"{}");for(const k of["star","ok","bad"])for(const id in x[k]||{})if(id[0]!="G")S[k][id]=1}catch(e){}
+const save=()=>{try{localStorage.setItem("ce2",JSON.stringify(S))}catch(e){}};
+function mkOrd(c){let o=[0,1,2,3];if(sO&&!c.o.some(x=>/^All of the above/.test(x)))o=sh(o);c.ord=o}
+P.forEach(mkOrd);
+const deck=()=>P.filter(c=>f=="all"||(f=="S"?S.star[c.id]:f=="X"?S.bad[c.id]:c.src==f));
+const rs=()=>{rev=false;sel=null;rc=false};
+function setF(k){f=k;i=0;note="";rs();render()}
+function go(s){const n=deck().length;if(n){i=(i+s+n)%n;note="";rs();render()}}
+function mark(id,v){delete S.ok[id];delete S.bad[id];S[v][id]=1;save()}
+function pick(k){const c=deck()[i];if(!c||rev)return;sel=k;rev=true;mark(c.id,k==c.a?"ok":"bad");render()}
+function show(){if(deck()[i]){rev=true;render()}}
+function rate(v){const c=deck()[i];mark(c.id,v);go(1)}
+function tg(){const c=deck()[i];if(!c)return;S.star[c.id]?delete S.star[c.id]:S.star[c.id]=1;save();render()}
+function shuf(){P=sh(P);P.forEach(mkOrd);i=0;note="전체 문제와 보기 순서를 새로 섞었어요.";rs();render()}
+function addG(){for(let j=0;j<5;j++){const c=R(G)();mkOrd(c);P.splice(Math.random()*(P.length+1)|0,0,c)}note="랜덤 생성 문제 5개를 전체 사이에 섞어 넣었어요.";rs();render()}
+function tH(){hide=!hide;rs();render()}
+function tO(){sO=!sO;P.forEach(mkOrd);rs();render()}
+function tL(){lang=lang=="ko"?"en":"ko";render()}
+function reset(){if(!rc){rc=true;render();return}S={star:{},ok:{},bad:{}};save();rc=false;note="기록을 초기화했어요.";render()}
+function render(){
+ const d=deck(),n=d.length;if(i>=n)i=0;const c=d[i];
+ const cnt=k=>k=="all"?P.length:k=="S"?P.filter(x=>S.star[x.id]).length:k=="X"?P.filter(x=>S.bad[x.id]).length:P.filter(x=>x.src==k).length;
+ const FL=[["all","전체"],["A","과제"],["E","PDF 추가"],["G","랜덤 생성"],["S","★ 저장"],["X","오답"]];
+ let h=`<header><h1>CE2 파이널 암기장</h1><p>과제 40문항과 PDF(Units 8, 9, 10)로 만든 추가 문제를 한곳에서 풀어요.</p></header>`;
+ h+=`<nav class="chips">`+FL.map(([k,l])=>`<button class="chip${f==k?" on":""}" onclick="setF('${k}')">${l} ${cnt(k)}</button>`).join("")+`</nav>`;
+ h+=`<div class="tools"><button class="tb" onclick="shuf()">전체 섞기</button><button class="tb" onclick="addG()">랜덤 문제 +5</button><button class="tb${hide?" on":""}" onclick="tH()">암기 모드 ${hide?"켜짐":"꺼짐"}</button><button class="tb${sO?" on":""}" onclick="tO()">보기 섞기 ${sO?"켜짐":"꺼짐"}</button><button class="tb" onclick="tL()">해설 ${lang=="ko"?"한국어":"English"}</button><button class="tb" onclick="reset()">${rc?"한 번 더 누르면 초기화":"기록 초기화"}</button></div>`;
+ h+=`<div class="stat"><span>맞힘·알아요 ${P.filter(x=>S.ok[x.id]).length}</span><span>다시 볼 문제 ${P.filter(x=>S.bad[x.id]).length}</span><span>저장 ${P.filter(x=>S.star[x.id]).length}</span>${note?`<span>${note}</span>`:""}</div>`;
+ if(!c){h+=`<p class="empty">${f=="S"?"저장한 문제가 없어요. 카드 오른쪽 위의 ★를 눌러 저장해 보세요.":f=="X"?"다시 볼 문제가 없어요. 문제를 풀면 틀린 문제가 여기에 모여요.":"문제가 없어요."}</p>`}
+ else{
+  const lab=c.src=="A"?`과제 ${c.id.slice(1)}번`:c.src=="E"?"PDF 추가":"랜덤 생성";
+  h+=`<div class="bar"><i style="width:${(i+1)/n*100}%"></i></div><section class="card" style="--c:var(--${c.src})"><div class="top"><span class="badge">${lab}</span><span class="pos">${i+1} / ${n}</span><button class="star${S.star[c.id]?" on":""}" onclick="tg()" aria-label="이 문제 저장">★</button></div><p class="q">${c.q}</p>`;
+  if(!hide||rev)h+=`<div class="opts">`+c.ord.map((k,j)=>{let cl="o";if(rev){if(k==c.a)cl+=" c";else if(k==sel)cl+=" w"}return `<button class="${cl}" onclick="pick(${k})"${rev?" disabled":""}><b>${j+1}</b><span>${c.o[k]}</span></button>`}).join("")+`</div>`;
+  if(!rev)h+=`<div class="row"><button class="pri" onclick="show()">정답 보기</button></div>`;
+  else{
+   h+=`<div class="exp"><strong>${sel==null?"":(sel==c.a?"정답이에요. ":"오답이에요. ")}정답: ${c.o[c.a]}</strong><p>${lang=="ko"?c.ko:c.en}</p></div>`;
+   if(sel==null)h+=`<div class="row"><button class="pri" onclick="rate('ok')">알아요</button><button class="sec" onclick="rate('bad')">다시 볼래요</button></div>`;
+  }
+  h+=`</section><div class="nav"><button class="sec" onclick="go(-1)">이전</button><button class="sec" onclick="go(1)">다음</button></div><p class="hint">키보드: ←/→ 이동, 1–4 선택, 스페이스 정답 보기, S 저장</p>`;
+ }
+ document.getElementById("app").innerHTML=h;
+}
+addEventListener("keydown",e=>{const k=e.key,c=deck()[i];
+ if(k=="ArrowRight")go(1);else if(k=="ArrowLeft")go(-1);
+ else if(/^[1-4]$/.test(k)&&c&&!rev&&(!hide))pick(c.ord[k-1]);
+ else if(k=="s"||k=="S")tg();
+ else if(k==" "&&document.activeElement==document.body){e.preventDefault();show()}});
+render();
+</script></body></html>
